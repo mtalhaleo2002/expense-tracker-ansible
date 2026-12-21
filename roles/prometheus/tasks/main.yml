@@ -1,0 +1,27 @@
+---
+- name: Install Prometheus
+  ansible.builtin.apt:
+    name: prometheus
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Prometheus config
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Alert rules
+  ansible.builtin.template:
+    src: alerts.yml.j2
+    dest: /etc/prometheus/alerts.yml
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Prometheus running
+  ansible.builtin.service:
+    name: prometheus
+    state: started
+    enabled: true

@@ -1,0 +1,13 @@
+---
+- name: Install node_exporter
+  ansible.builtin.apt:
+    name: prometheus-node-exporter
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: node_exporter running
+  ansible.builtin.service:
+    name: prometheus-node-exporter
+    state: started
+    enabled: true

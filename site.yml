@@ -1,0 +1,10 @@
+---
+- name: Configure DevOps server
+  hosts: devops
+  become: true
+  roles:
+    - common
+    - jenkins
+    - node_exporter
+    - prometheus
+    - grafana

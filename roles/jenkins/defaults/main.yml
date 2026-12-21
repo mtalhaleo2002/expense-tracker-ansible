@@ -1,0 +1,11 @@
+---
+jenkins_plugins:
+  - git
+  - workflow-aggregator
+  - credentials-binding
+  - ssh-agent
+  - aws-credentials
+  - pipeline-stage-view
+  - github
+  - prometheus
+plugin_manager_version: "2.13.2"
