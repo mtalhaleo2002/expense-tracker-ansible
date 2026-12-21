@@ -8,6 +8,7 @@
     - node_exporter
     - prometheus
     - grafana
+    - nodejs
 
 - name: Common setup for app servers
   hosts: app_servers

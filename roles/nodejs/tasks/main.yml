@@ -24,6 +24,7 @@
     owner: ubuntu
     group: ubuntu
     mode: "0755"
+  when: inventory_hostname in groups['backend']
 
 - name: systemd unit for backend
   ansible.builtin.template:
@@ -31,9 +32,11 @@
     dest: /etc/systemd/system/expense-backend.service
     mode: "0644"
   notify: Reload systemd
+  when: inventory_hostname in groups['backend']
 
 - name: Enable backend service
   ansible.builtin.systemd:
     name: expense-backend
     enabled: true
     daemon_reload: true
+  when: inventory_hostname in groups['backend']
