@@ -1,0 +1,41 @@
+---
+- name: Install Nginx and rsync
+  ansible.builtin.apt:
+    name: [nginx, rsync]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Web root
+  ansible.builtin.file:
+    path: /var/www/expense-frontend
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+
+- name: Site config
+  ansible.builtin.template:
+    src: expense-frontend.conf.j2
+    dest: /etc/nginx/sites-available/expense-frontend
+    mode: "0644"
+  notify: Reload Nginx
+
+- name: Enable site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/expense-frontend
+    dest: /etc/nginx/sites-enabled/expense-frontend
+    state: link
+  notify: Reload Nginx
+
+- name: Disable default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload Nginx
+
+- name: Nginx running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

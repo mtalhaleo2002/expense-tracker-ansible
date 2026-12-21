@@ -1,0 +1,14 @@
+[Unit]
+Description=Expense Tracker Backend API
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/expense-backend
+EnvironmentFile=/opt/expense-backend/.env
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

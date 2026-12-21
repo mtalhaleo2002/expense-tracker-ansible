@@ -1,0 +1,39 @@
+---
+- name: Add NodeSource GPG key
+  ansible.builtin.get_url:
+    url: https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key
+    dest: /usr/share/keyrings/nodesource.asc
+    mode: "0644"
+
+- name: Add NodeSource Node 22 repo
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/nodesource.asc] https://deb.nodesource.com/node_22.x nodistro main"
+    filename: nodesource
+    state: present
+
+- name: Install Node.js 22 and rsync
+  ansible.builtin.apt:
+    name: [nodejs, rsync]
+    state: present
+    update_cache: true
+
+- name: App folder
+  ansible.builtin.file:
+    path: /opt/expense-backend
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+
+- name: systemd unit for backend
+  ansible.builtin.template:
+    src: expense-backend.service.j2
+    dest: /etc/systemd/system/expense-backend.service
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Enable backend service
+  ansible.builtin.systemd:
+    name: expense-backend
+    enabled: true
+    daemon_reload: true

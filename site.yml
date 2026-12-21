@@ -8,3 +8,21 @@
     - node_exporter
     - prometheus
     - grafana
+
+- name: Common setup for app servers
+  hosts: app_servers
+  become: true
+  roles:
+    - node_exporter
+
+- name: Configure frontend server
+  hosts: frontend
+  become: true
+  roles:
+    - nginx
+
+- name: Configure backend server
+  hosts: backend
+  become: true
+  roles:
+    - nodejs

@@ -7,13 +7,15 @@ rule_files:
 scrape_configs:
   - job_name: prometheus
     static_configs:
-      - targets: ['localhost:9090']
+      - targets: ["localhost:9090"]
 
   - job_name: node
     static_configs:
-      - targets: ['localhost:9100']
-        labels: { server: devops }
+      - targets: ["localhost:9100"]
+        labels:
+          instance: devops
 {% for host in groups['app_servers'] | default([]) %}
-      - targets: ['{{ hostvars[host].private_ip }}:9100']
-        labels: { server: {{ host }} }
+      - targets: ["{{ hostvars[host].ansible_host }}:9100"]
+        labels:
+          instance: {{ host | replace('-ec2', '') }}
 {% endfor %}
